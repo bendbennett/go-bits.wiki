@@ -8,3 +8,4 @@ This example uses channels, waitgroup and timeouts to make concurrent, bounded h
 2. An http client is created with a timeout specifying the time limit for requests.
 3. A new [request client](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/request/client.go#L16) is created.  
 4. Calling `client.GetResultChannel` returns a channel of [result](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/request/client.go#L26).
+5. We range over the channel of `result` and output either the status code from a successful request or the error from an unsuccessful request.
