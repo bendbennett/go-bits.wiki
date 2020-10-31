@@ -1,0 +1,1 @@
+This example uses channels, waitgroup and timeouts to make concurrent, bounded http requests.
