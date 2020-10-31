@@ -1,1 +1,1 @@
-# Concurrency
+Concurrency patterns for common use-cases.
