@@ -2,5 +2,5 @@ This example uses channels, waitgroup and timeouts to make concurrent, bounded h
 
 ## [main.go](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/main.go)
 
-![](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/main.png)
+![](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/main.png | width=100)
 
