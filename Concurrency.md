@@ -1,5 +1,5 @@
 Concurrency patterns for common use-cases.
 
-## api
+## [HTTP](https://github.com/bendbennett/go-bits/wiki/HTTP)
 
 Usage of bounded, concurrent http requests.
