@@ -9,3 +9,11 @@ This example uses channels, waitgroup and timeouts to make concurrent, bounded h
 3. A new [request client](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/request/client.go#L16) is created.  
 4. Calling `client.GetResultChannel` returns a channel of [result](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/request/client.go#L26).
 5. We range over the channel of `result` and output either the status code from a successful request or the error from an unsuccessful request.
+
+## [client.go](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/request/client.go)
+
+![](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/client_1.png)
+
+![](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/client_2.png)
+
+![](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/client_3.png)
