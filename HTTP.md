@@ -3,7 +3,7 @@ This example uses channels, waitgroup and timeouts to make concurrent, bounded h
 ## [main.go](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/main.go)
 
 ![](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/main.png)
-<img src="https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/main.png" width="48">
+<img src="https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/main.png" width="693">
 
 1. A context with a timeout is created for use in cancelling ongoing goroutines.
 2. An http client is created with a timeout specifying the time limit for requests.
