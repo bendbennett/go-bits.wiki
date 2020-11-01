@@ -1,8 +1,15 @@
 This example uses channels, waitgroup and timeouts to make concurrent, bounded http requests.
 
 ```
-cd /go-bits/concurrency/http
+cd go-bits/concurrency/http
 go run -race main.go
+```
+
+The tests can be run to confirm behaviour.
+
+```
+cd go-bits/concurrency/http/request
+go test -race
 ```
 
 ## [main.go](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/main.go)
