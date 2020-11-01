@@ -21,7 +21,7 @@ This example uses channels, waitgroup and timeouts to make concurrent, bounded h
 <img src="https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/client_2.png" width="569">
 
 1. Sending to the `semaphoreChan` will block when the channel buffer is full, thereby limiting the number of concurrent requests.
-2. The `resultChan` is used to hold the results from the http requests and is returned immediately.
+2. The `resultChan` is used to hold the results from the http requests and is returned immediately allowing _main_ to range over.
 3. A `sync.WaitGroup` is created and used to track the goroutines started to make the http requests.
 4. The `WaitGroup` is counter is incremented by the number of urls that will be requested concurrently.
 5. The urls are ranged over and a goroutine is started for each request.
