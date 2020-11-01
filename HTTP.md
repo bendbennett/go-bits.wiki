@@ -32,4 +32,7 @@ This example uses channels, waitgroup and timeouts to make concurrent, bounded h
 10. The `WaitGroup` is decremented.
 11. An additional goroutine is started and uses `Wait` to block until all of the goroutines started to make http requests have completed or have timed out or been cancelled. Both the `semaphoreChan` and `resultsChan` are then closed, the latter is required as ranging over the `resultsChan` in _main.go_ will block otherwise.
 
+### GetResult
 <img src="https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/client_3.png" width="692">
+
+1. A `NewRequestWithContext` is used to allow cancellation/timeout of the request.
