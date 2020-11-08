@@ -8,8 +8,8 @@ go run -race main.go
 The tests can be run to confirm behaviour.
 
 ```
-cd go-bits/concurrency/http/request
-go test -race
+cd go-bits/concurrency/http
+go test ./... -race
 ```
 
 ## [main.go](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/main.go)
