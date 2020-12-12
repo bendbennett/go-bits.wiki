@@ -1,20 +1,20 @@
 This example uses channels, waitgroup and timeouts to make concurrent, bounded http requests.
 
 ```
-cd go-bits/concurrency/http
+cd go-bits/http
 go run -race main.go
 ```
 
 The tests can be run to confirm behaviour.
 
 ```
-cd go-bits/concurrency/http
+cd go-bit/http
 go test ./... -race
 ```
 
-## [main.go](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/main.go)
+## [main.go](https://github.com/bendbennett/go-bits/blob/main/http/main.go)
 
-<img src="https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/main.png" width="693">
+<img src="https://github.com/bendbennett/go-bits/blob/main/http/img/main.png" width="693">
 
 1. A context with a timeout is created for use in cancelling ongoing goroutines.
 2. An http client is created with a timeout specifying the time limit for requests.
@@ -24,13 +24,13 @@ go test ./... -race
 
 ## [client.go](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/request/client.go)
 
-<img src="https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/client_1.png" width="447">
+<img src="https://github.com/bendbennett/go-bits/blob/main/http/img/client_1.png" width="447">
 
 * The `client` struct uses the `do func` to make http requests and the `concurrencyLimit` to limit the number of concurrent requests.
 * The `result` and `status` structs are used to hold the responses from the http requests.
 
 ### GetResultChannel
-<img src="https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/client_2.png" width="569">
+<img src="https://github.com/bendbennett/go-bits/blob/main/http/img/client_2.png" width="569">
 
 1. Sending to the `semaphoreChan` will block when the channel buffer is full, thereby limiting the number of concurrent requests.
 2. The `resultChan` is used to hold the results from the http requests and is returned immediately allowing _main_ to range over.
@@ -45,6 +45,6 @@ go test ./... -race
 11. An additional goroutine is started and uses `Wait` to block until all of the goroutines started to make http requests have completed or have timed out or been cancelled. Both the `semaphoreChan` and `resultsChan` are then closed, the latter is required as ranging over the `resultsChan` in _main.go_ will block otherwise.
 
 ### GetResult
-<img src="https://github.com/bendbennett/go-bits/blob/main/concurrency/http/img/client_3.png" width="692">
+<img src="https://github.com/bendbennett/go-bits/blob/main/http/img/client_3.png" width="692">
 
 1. A `NewRequestWithContext` is used to allow cancellation/timeout of the request.
