@@ -15,8 +15,7 @@ go test ./... -race
 ## [main.go](https://github.com/bendbennett/go-bits/blob/main/http/main.go)
 
 <img src="https://github.com/bendbennett/go-bits/blob/main/http/img/main.png" width="693">
-
-
+\
 1. A context with a timeout is created for use in cancelling ongoing goroutines.
 2. An http client is created with a timeout specifying the time limit for requests.
 3. A new [request client](https://github.com/bendbennett/go-bits/blob/main/concurrency/http/request/client.go#L16) is created.  
