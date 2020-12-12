@@ -5,7 +5,7 @@ cd go-bits/http
 go run -race main.go
 ```
 
-The tests can be run to confirm behaviour.
+The tests can be run to verify behaviour.
 
 ```
 cd go-bit/http
