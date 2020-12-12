@@ -9,4 +9,4 @@ go run -race main.go
 <img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/main.png" width="688">
 
 1. A connection manager is created and handles:
-  1. 
+    1. 
