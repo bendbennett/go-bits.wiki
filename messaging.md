@@ -34,3 +34,7 @@ Configuration for the connection manager is passed to `NewConnManager` and used 
     * If the connection is closed normally, the channel will be closed.
     * If there is a connection error, the channel will receive a pointer to an `Error`. 
 3. A _go routine_ is started to handle reconnecting to RabbitMQ if the connection is closed.
+
+#### Handle Reconnection
+<img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/connection_3.png" width="946">
+
