@@ -62,7 +62,7 @@ Configuration for the connection manager is passed to `NewConnManager` and used 
 * `NewPublisher` returns a pointer to a populated struct.
 
 ### Publish Message
-<img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/publisher_2.png" width="672">
+<img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/publisher_2.png" width="755">
 
 1. A channel is obtained from the connection.
 2. `Confirm` puts the channel in _confirm mode_ in order to verify that all messages have been successfully received by the server.
