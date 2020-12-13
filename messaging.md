@@ -38,3 +38,11 @@ Configuration for the connection manager is passed to `NewConnManager` and used 
 #### Handle Reconnection
 <img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/connection_3.png" width="946">
 
+1. The `reconnect` func blocks waiting for context cancellation or
+2. for a connection error, or for the connection to be closed. 
+3. The number of retries relative to the maximum permitted number of retries is checked.
+4. The `dial` func is called to attempt to establish a connection.
+5. If `dial` returns an error then the process blocks until context is cancelled or 
+6. the retry interval has passed.
+7. If the connection is successful then `NotifyClose` is called (see above)
+8. and `reconnect` calls itself.
