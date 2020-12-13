@@ -18,6 +18,7 @@ go run -race main.go
 5. Loop is used to publish messages.
 
 ## [connection.go](https://github.com/bendbennett/go-bits/blob/main/messaging/message/connection.go)
+### Create Connection Manager
 <img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/connection_1.png" width="476">
 
 Configuration for the connection manager is passed to `NewConnManager` and used to set:
@@ -25,6 +26,7 @@ Configuration for the connection manager is passed to `NewConnManager` and used 
 * The retry interval. 
 * The maximum number of retry attempts.
 
+### Initiate Connection
 <img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/connection_2.png" width="589">
 
 1. A new connection is created on the connection manager struct by calling `dial()`.
