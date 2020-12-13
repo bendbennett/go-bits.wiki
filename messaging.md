@@ -46,3 +46,12 @@ Configuration for the connection manager is passed to `NewConnManager` and used 
 6. the retry interval has passed.
 7. If the connection is successful then `NotifyClose` is called (see above)
 8. and `reconnect` calls itself.
+
+## [queue.go](https://github.com/bendbennett/go-bits/blob/main/messaging/message/queue.go)
+<img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/queue.png" width="596">
+
+1. A channel is obtained from the connection.
+2. An exchange is declared.
+3. A queue is declared.
+4. The queue is then bound to the exchange.
+
