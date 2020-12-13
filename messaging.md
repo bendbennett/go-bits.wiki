@@ -5,6 +5,7 @@ cd go-bits/messaging
 docker-compose up
 go run -race main.go
 ```
+
 ## [main.go](https://github.com/bendbennett/go-bits/blob/main/messaging/main.go)
 <img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/main.png" width="688">
 
@@ -15,3 +16,8 @@ go run -race main.go
 3. A queue is configured.
 4. A message publisher is created.
 5. Loop is used to publish messages.
+
+## [connection.go](https://github.com/bendbennett/go-bits/blob/main/messaging/message/connection.go)
+<img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/connection_1.png" width="476">
+
+Configuration for the connection manager is passed to `NewConnManager` and used to set the address for RabbitMQ, the retry interval and the maximum number of retry attempts.
