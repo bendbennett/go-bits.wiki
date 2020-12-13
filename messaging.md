@@ -20,4 +20,13 @@ go run -race main.go
 ## [connection.go](https://github.com/bendbennett/go-bits/blob/main/messaging/message/connection.go)
 <img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/connection_1.png" width="476">
 
-Configuration for the connection manager is passed to `NewConnManager` and used to set the address for RabbitMQ, the retry interval and the maximum number of retry attempts.
+Configuration for the connection manager is passed to `NewConnManager` and used to set:
+* The address for RabbitMQ.
+* The retry interval. 
+* The maximum number of retry attempts.
+
+<img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/connection_2.png" width="589">
+
+1. A new connection is created on the connection manager struct by calling `dial()`.
+2. `NotifyClose` registers a listener and assigns it to `notifyConnClose` on the connection manager struct.
+3. A _go routine_ is started to handle reconnecting to RabbitMQ if the connection is closed.
