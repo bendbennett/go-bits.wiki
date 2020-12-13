@@ -55,3 +55,17 @@ Configuration for the connection manager is passed to `NewConnManager` and used 
 3. A queue is declared.
 4. The queue is then bound to the exchange.
 
+## [publisher.go](https://github.com/bendbennett/go-bits/blob/main/messaging/message/publisher.go)
+### Create Publisher
+<img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/publisher_1.png" width="852">
+
+* `NewPublisher` returns a pointer to a populated struct.
+
+### Publish Message
+<img src="https://github.com/bendbennett/go-bits/blob/main/messaging/img/publisher_2.png" width="672">
+
+1. A channel is obtained from the connection.
+2. `Confirm` puts the channel in _confirm mode_ in order to verify that all messages have been successfully received by the server.
+3. A message is published on the channel.
+4. The `select` blocks until either the publishing is confirmed and acknowledged or a timeout has been triggered waiting for the notification and confirmation.
+
